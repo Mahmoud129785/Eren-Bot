@@ -1,0 +1,64 @@
+{
+  "reports": [
+    {
+      "timestamp": "2025-11-17T11:34:38.348Z",
+      "type": "general-query",
+      "text": "هات لي كل ال API داخل ملفات بلوجن و كل API بجانبها اسم الملف",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"لتحليل ملفات البلوجن واستخراج جميع الـ APIs، أحتاج إلى فحص محتوى الملفات.\\\\n\\\\n**الطريقة المطلوبة:**\\\\n\\\\n```python\\\\nimport os\\\\nimport re\\\\n\\\\ndef extract_apis_from_plugins(plugins_dir):\\\\n    api_list = []\\\\n    \\\\n    for root, dirs, files in os.walk(plugins_dir):\\\\n        for file in files:\\\\n            if file.endswith('.js'):\\\\n                file_path = os.path.join(root, file)\\\\n                with open(file_path, 'r', encoding='utf-8') as f:\\\\n                    content = f.read()\\\\n                    \\\\n                # البحث عن APIs\\\\n                api_patterns = [\\\\n                    r'app\\\\\\\\.(get|post|put|delete|patch)\\\\\\\\s*\\\\\\\\(\\\\\\\\s*[\\\\\\\\'\\\\\\\"`]([^\\\\\\\\'\\\\\\\"`]+)[\\\\\\\\'\\\\\\\"`]',\\\\n                    r'router\\\\\\\\.(get|post|put|delete|patch)\\\\\\\\s*\\\\\\\\(\\\\\\\\s*[\\\\\\\\'\\\\\\\"`]([^\\\\\\\\'\\\\\\\"`]+)[\\\\\\\\'\\\\\\\"`]',\\\\n                    r'\\\\\\\\.route\\\\\\\\s*\\\\\\\\(\\\\\\\\s*[\\\\\\\\'\\\\\\\"`]([^\\\\\\\\'\\\\\\\"`]+)[\\\\\\\\'\\\\\\\"`]'\\\\n                ]\\\\n                \\\\n                for pattern in api_patterns:\\\\n                    matches = re.findall(pattern, content)\\\\n                    for match in matches:\\\\n                        if len(match) == 2:\\\\n                            api_list.append({\\\\n                                'method': match[0].upper(),\\\\n                                'endpoint': match[1],\\\\n                                'file': file\\\\n                            })\\\\n                        else:\\\\n                            api_list.append({\\\\n                                'endpoint': match[0],\\\\n                                'file': file\\\\n                            })\\\\n    \\\\n    return api_list\\\\n\\\\n# الاستخدام\\\\napis = extract_apis_from_plugins('.\\\\/plugins')\\\\nfor api in apis:\\\\n    print(f\\\\\\\"{api['endpoint']} - {api['file']}\\\\\\\")\\\\n```\\\\n\\\\n**أرسل مجلد البلوجينز أو استخدم:** `.هالك-مبرمج في plugins افحص`\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:51.975Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"لتحليل أخطاء ملفات البلوجن، أحتاج إلى فحص الملفات. يرجى:\\\\n\\\\n**إرسال الملف الكامل** للبلوجن المطلوب تحليله\\\\n\\\\nأو استخدم الأمر:\\\\n```\\\\n.هالك-مبرمج في ملف <مسار_البلوجن> افحص\\\\n```\\\\n\\\\nبعد استلام الملف، سأقوم بتحليل:\\\\n- أخطاء الصيغة (Syntax Errors)\\\\n- أخطاء المراجع (Reference Errors) \\\\n- أخطاء النوع (Type Errors)\\\\n- مشاكل الاستيراد\\\\/التصدير\\\\n- مشاكل معالجة الأحداث\\\\n- تحسينات الأداء المقترحة\\\\n\\\\nأرسل الملف لبدء التحليل.\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:50.449Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"## تقرير تحليل أخطاء ملفات البلوجن\\\\n\\\\nلتوليد تقرير شامل عن أخطاء ملفات البلوجن، أحتاج للوصول إلى الملفات المحددة.\\\\n\\\\n**يرجى إرسال:**\\\\n\\\\n1. **الملف الرئيسي للبوت** - أرسل الملف الكامل\\\\n2. **ملفات البلوجن المشكوك فيها** - استخدم `.هالك-مبرمج في ملف <مسار_البلوجن> افحص`\\\\n3. **ملف package.json** - للتحقق من التبعيات\\\\n4. **لوج الأخطاء** إن وجد\\\\n\\\\n**أو حدد المشكلة:**\\\\n- هل البلوجن لا يتم تحميله؟\\\\n- أخطاء في التنفيذ؟\\\\n- مشاكل في الاستيراد؟\\\\n- تعارض بين البلوجنات؟\\\\n\\\\nبمجرد الحصول على الملفات، سأقدم تقريراً مفصلاً يشمل:\\\\n- الأخطاء المكتشفة\\\\n- أسباب الأخطاء\\\\n- حلول مقترحة\\\\n- تحسينات للكود\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:50.374Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"أحتاج إلى فحص ملفات البلوجن لتحليل الأخطاء. يرجى إرسال:\\\\n\\\\n1. **أرسل الملف الكامل** للبلوجن المطلوب فحصه\\\\n2. أو استخدم الأمر: `.هالك-مبرمج في ملف <مسار_البلوجن> افحص`\\\\n\\\\nبعد استلام الملفات سأقوم بتحليل:\\\\n- أخطاء الصيغة (Syntax Errors)\\\\n- أخطاء المتغيرات غير المعرّفة\\\\n- مشاكل الاستيراد والتصدير\\\\n- أخطاء معالجة الأحداث\\\\n- مشاكل الأداء المحتملة\\\\n\\\\nأي ملف تريد البدء بفحصه؟\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:47.462Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"## تقرير تحليل أخطاء ملفات البلوجن\\\\n\\\\nلإجراء تحليل شامل لأخطاء ملفات البلوجن، أحتاج إلى فحص الملفات الفعلية.\\\\n\\\\n**يرجى إرسال:**\\\\n\\\\n1. **الملف الرئيسي للبلوجن** - أرسل الملف الكامل\\\\n2. **ملف package.json** - أرسل الملف الكامل  \\\\n3. **ملفات الإعدادات\\\\/التكوين** - أرسل الملف الكامل\\\\n\\\\n**أو استخدم الأمر:**\\\\n```\\\\n.هالك-مبرمج في <مسار_الملف> افحص\\\\n```\\\\n\\\\n**الأخطاء الشائعة المتوقعة:**\\\\n- أخطاء في بناء الجملة (Syntax Errors)\\\\n- مشاكل في استيراد المكتبات\\\\n- أخطاء في معالجة الأحداث\\\\n- مشاكل في إدارة الذاكرة\\\\n- أخطاء في التعامل مع API واتساب\\\\n\\\\nبمجرد استلام الملفات، سأقدم تقريراً مفصلاً بالأخطاء والحلول المقترحة.\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:47.059Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"## تحليل أخطاء ملفات البلوجن\\\\n\\\\nلا يمكنني تحليل الأخطاء بدون الوصول لملفات البلوجن. أحتاج للاطلاع على:\\\\n\\\\n### الملفات المطلوبة:\\\\n```\\\\n- package.json\\\\n- index.js أو main.js\\\\n- ملفات البلوجن في مجلد plugins\\\\/\\\\n- ملفات التكوين config\\\\/\\\\n```\\\\n\\\\n### لبدء التحليل:\\\\n1. **أرسل الملف الكامل** للملف الرئيسي\\\\n2. أو استخدم: `.هالك-مبرمج في <مسار_الملف> افحص`\\\\n\\\\n### الأخطاء الشائعة المتوقعة:\\\\n- أخطاء استيراد المكتبات\\\\n- مشاكل في async\\\\/await\\\\n- أخطاء في معالجة الرسائل\\\\n- مشاكل في الاتصال بـ WhatsApp Web\\\\n\\\\n**أرسل ملفات البلوجن لتحليل دقيق للأخطاء**\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:46.757Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"لتحليل أخطاء ملفات البلوجن، أحتاج إلى فحص الملفات أولاً.\\\\n\\\\n**طرق إرسال الملفات للفحص:**\\\\n\\\\n1. أرسل الملف الكامل مباشرة\\\\n2. استخدم الأمر: `.هالك-مبرمج في ملف <مسار_الملف> افحص`\\\\n\\\\n**أو أرسل:**\\\\n- مجلد البلوجن كاملاً\\\\n- ملفات `.js` المحددة\\\\n- رسائل الأخطاء الحالية\\\\n\\\\nبمجرد استلام الملفات، سأقدم تقرير شامل يتضمن:\\\\n- الأخطاء المكتشفة\\\\n- مستوى الخطورة\\\\n- اقتراحات الإصلاح\\\\n- أسطر الكود المتأثرة\\\\n\\\\n**أرسل الملفات الآن للبدء في التحليل.**\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:46.562Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"The site may be down or under maintenance\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:46.449Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"The site may be down or under maintenance\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    },
+    {
+      "timestamp": "2025-11-17T11:32:46.075Z",
+      "type": "general-query",
+      "text": "هات لي تقرير عن أخطاء ملفات البلوجن",
+      "aiResp": "{\"date\":\"17/11/2025\",\"response\":\"{\\n    \\\"date\\\": \\\"17\\\\/11\\\\/2025\\\",\\n    \\\"response\\\": \\\"The site may be down or under maintenance\\\",\\n    \\\"dev\\\": \\\"Don't forget to support the channel @darkaix\\\"\\n}\",\"dev\":\"Don't forget to support the channel \\nقنات نور:\\nhttps://whatsapp.com/channel/0029Vaydste3LdQbuCdqHO2X\"}"
+    }
+  ]
+}

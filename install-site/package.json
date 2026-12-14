@@ -1,0 +1,10 @@
+{
+  "name": "eren-install-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Eren install website",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "title": "Send your number",
+      "title_ar": "ابعت رقمك",
+      "body": "Type your WhatsApp number in international format, digits only, and press the button. The server opens a fresh session for that number and asks WhatsApp for a pairing code.",
+      "body_ar": "اكتب رقم واتساب بصيغة دولية، أرقام بس، واضغط الزرار. السيرفر بيفتح جلسة جديدة للرقم وبيطلب كود اقتران من واتساب."
+    },
+    {
+      "title": "Link the device",
+      "title_ar": "اربط الجهاز",
+      "body": "In WhatsApp: Settings, Linked devices, Link with phone number. Type the eight characters you were given. Do not use the QR screen for this.",
+      "body_ar": "في واتساب: الإعدادات، الأجهزة المرتبطة، الربط برقم الهاتف. اكتب التمانية حروف اللي ظهرت لك. متستخدمش شاشة الـQR."
+    },
+    {
+      "title": "The session goes live",
+      "title_ar": "الجلسة بتشتغل",
+      "body": "The session is stored on the server under jadibts/<number>. The bot starts it on its next sweep, and the session survives restarts.",
+      "body_ar": "الجلسة بتتحفظ على السيرفر في jadibts/<number>. البوت بيشغلها في أول دورة، والجلسة بتفضل بعد إعادة التشغيل."
+    },
+    {
+      "title": "Running it on your own server",
+      "title_ar": "تشغيله على سيرفرك",
+      "body": "On any host with Node 20 or newer, inside the project folder:",
+      "body_ar": "على أي استضافة فيها Node 20 أو أحدث، جوه مجلد المشروع:",
+      "code": "node start.js"
+    }
+  ]
+}

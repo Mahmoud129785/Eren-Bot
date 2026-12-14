@@ -1,0 +1,8 @@
+{
+  "name": "eren-telegram-installer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node ../telegram/index.js"
+  }
+}

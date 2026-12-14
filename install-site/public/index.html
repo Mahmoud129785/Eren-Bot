@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{BOT_NAME}} — Install</title>
+<meta name="description" content="Install {{BOT_NAME}} on your own number in three steps. Pairing code, no card, works whether or not the bot process is running.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="{{BOT_NAME}} — Install">
+<meta property="og:description" content="Install {{BOT_NAME}} on your own number in three steps.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+{{GLYPH_FONTS}}
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="mark" id="brandMark">{{BOT_INITIAL}}</span>
+      <span class="name" id="brandName">{{BOT_NAME}}</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#install" data-i18n="nav.install">Install</a>
+      <a href="#commands" data-i18n="nav.commands">Commands</a>
+      <a href="#status" data-i18n="nav.status">Status</a>
+      <a href="#telegram" data-i18n="nav.telegram">Telegram</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">AR</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">WhatsApp automation</span></div>
+        <h1 id="heroTitle">
+          <span class="w"><span style="animation-delay:.05s" data-i18n="hero.w1">Install</span></span>
+          <span class="w"><span style="animation-delay:.13s" id="heroName">{{BOT_NAME}}</span></span><br>
+          <span class="w"><span style="animation-delay:.21s" data-i18n="hero.w2">in three</span></span>
+          <span class="w"><span style="animation-delay:.29s" data-i18n="hero.w3">steps.</span></span>
+        </h1>
+        <p class="lede" data-i18n="hero.lede">A full WhatsApp bot for groups and channels — commands, downloads, media, moderation — running on its own number, paired to yours. No card, no waiting list.</p>
+        <div class="cta">
+          <a class="btn" href="#install"><span data-i18n="cta.start">Start installation</span><span class="arw">&#8594;</span></a>
+          <a class="btn ghost" href="#telegram" data-i18n="cta.telegram">Install from Telegram</a>
+        </div>
+        <div class="hero-meta">
+          <div><span data-i18n="meta.1k">Session</span><b data-i18n="meta.1v">Your own number</b></div>
+          <div><span data-i18n="meta.2k">Hosting</span><b data-i18n="meta.2v">Any server, any port</b></div>
+          <div><span data-i18n="meta.3k">While the bot is offline</span><b data-i18n="meta.3v">Install still works</b></div>
+        </div>
+      </div>
+      <aside class="ticker" id="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"><ul id="tickerList"></ul></div>
+        <div class="ticker-label" data-i18n="ticker.label">Commands</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="what">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">01</div>
+          <h2 data-i18n="what.title">Built to be installed, not explained.</h2>
+        </div>
+        <p data-i18n="what.body">Three things decide whether an install works: whose session it is, whether the install page still answers when the bot is down, and whether the name on the page is the name the bot actually uses. All three are handled here.</p>
+      </div>
+      <div class="cards reveal">
+        <article class="card">
+          <div class="k">01</div>
+          <h3 data-i18n="card1.t">Own session</h3>
+          <p data-i18n="card1.b">The bot pairs with your number and keeps its keys on the server. Nothing is hosted for you, and nothing of yours leaves the disk.</p>
+        </article>
+        <article class="card">
+          <div class="k">02</div>
+          <h3 data-i18n="card2.t">Installs while the bot is down</h3>
+          <p data-i18n="card2.b">This page and the Telegram bot run as their own processes. If the WhatsApp side disconnects, pairing requests are still accepted.</p>
+        </article>
+        <article class="card">
+          <div class="k">03</div>
+          <h3 data-i18n="card3.t">One place for the name</h3>
+          <p data-i18n="card3.b">The name above is read from the bot's settings file on every request. Change it there and this page follows, with no rebuild.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">02</div>
+          <h2 data-i18n="inst.title">Installation</h2>
+        </div>
+        <p data-i18n="inst.body">Read the three steps, then request a pairing code below. The code links your number to a fresh session on the server.</p>
+      </div>
+      <div class="steps reveal" id="steps"></div>
+
+      <div class="installer reveal" id="installer">
+        <div>
+          <div class="field">
+            <label for="num" data-i18n="form.label">WhatsApp number, international, no plus</label>
+            <input id="num" type="tel" inputmode="numeric" autocomplete="tel" placeholder="201064519768" maxlength="20">
+            <div class="hint" data-i18n="form.hint">Country code first, digits only. Example: 201064519768</div>
+          </div>
+          <div class="row">
+            <button class="btn" id="pairBtn" type="button"><span data-i18n="form.submit">Get pairing code</span><span class="arw">&#8594;</span></button>
+          </div>
+          <div class="msg" id="msg" role="status" aria-live="polite"></div>
+          <div id="codeBox" style="display:none">
+            <div class="code-out" id="codeOut"></div>
+            <div class="note" data-i18n="form.codeNote">Enter it in WhatsApp under Linked devices, then Link with phone number.</div>
+          </div>
+        </div>
+        <aside class="panel">
+          <h4 data-i18n="panel.title">How pairing works</h4>
+          <ol>
+            <li data-i18n="panel.1">Open WhatsApp on your phone.</li>
+            <li data-i18n="panel.2">Settings, then Linked devices.</li>
+            <li data-i18n="panel.3">Link with phone number instead.</li>
+            <li data-i18n="panel.4">Type the eight characters shown here.</li>
+          </ol>
+        </aside>
+      </div>
+
+      <div class="installer reveal" id="domainBlock">
+        <div>
+          <div class="field">
+            <label data-i18n="dom.label">العنوان اللي الموقع شغال عليه</label>
+            <div class="code-out" id="domName" style="display:none"></div>
+            <div class="hint" id="domState" data-i18n="dom.checking">…</div>
+          </div>
+          <div id="domOut" style="display:none">
+            <div class="codeblock"><button class="copy" type="button">copy</button><code id="domCaddy"></code></div>
+            <div class="note" data-i18n="dom.note">That block goes in your server's Caddyfile. Caddy then issues the certificate for the new address on its own.</div>
+          </div>
+        </div>
+        <aside class="panel">
+          <h4 data-i18n="dom.panelTitle">How it works</h4>
+          <ol>
+            <li data-i18n="dom.p1">The name lives in the bot's settings file.</li>
+            <li data-i18n="dom.p2">The record is created on the spot, pointing at this server.</li>
+            <li data-i18n="dom.p3">Change the name and the old record is removed.</li>
+            <li data-i18n="dom.p4">Paste the block into Caddy and the certificate follows.</li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="commands">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">03</div>
+          <h2 data-i18n="cmd.title">Commands</h2>
+        </div>
+        <p data-i18n="cmd.body">The sections the bot answers to. Prefix and exact names come from the bot's own plugin list.</p>
+      </div>
+      <div class="cmds reveal" id="cmds"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="status">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">04</div>
+          <h2 data-i18n="st.title">Live status</h2>
+        </div>
+        <p data-i18n="st.body">Read from the server, not written by hand. The install path stays open when the WhatsApp side is not connected.</p>
+      </div>
+      <div class="status-grid reveal">
+        <div class="stat"><div class="lbl" data-i18n="st.site">Install site</div><div class="val"><span class="pulse on"></span><span data-i18n="st.up">Online</span></div><small id="siteSmall" data-i18n="st.siteSmall">Serving this page</small></div>
+        <div class="stat"><div class="lbl" data-i18n="st.bot">WhatsApp bot</div><div class="val"><span class="pulse" id="botPulse"></span><span id="botVal">—</span></div><small id="botSmall"></small></div>
+        <div class="stat"><div class="lbl" data-i18n="st.telegram">Telegram bot</div><div class="val"><span class="pulse" id="tgPulse"></span><span id="tgVal">—</span></div><small id="tgSmall"></small></div>
+        <div class="stat"><div class="lbl" data-i18n="st.queue">Sessions ready</div><div class="val"><span id="queueVal">—</span></div><small data-i18n="st.queueSmall">Paired and waiting for the bot</small></div>
+      </div>
+      <div class="banner" id="offlineBanner">
+        <span class="tag" data-i18n="st.tag">Note</span>
+        <span data-i18n="st.offline">The WhatsApp bot is not connected right now. You can still request a pairing code here or from Telegram; the session is created and picked up when the bot comes back.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="telegram">
+    <div class="wrap tg">
+      <div class="reveal">
+        <div class="sec-num">05</div>
+        <h2 data-i18n="tg.title">The same install, in Telegram.</h2>
+        <p class="lede" style="margin-top:18px" data-i18n="tg.body">One chat, no browser. It hands out the steps, the pairing code and the status of the WhatsApp bot, and it keeps working when the WhatsApp bot does not.</p>
+        <div class="cta">
+          <a class="btn" id="tgLink" href="#" target="_blank" rel="noopener"><span data-i18n="tg.cta">Open the Telegram bot</span><span class="arw">&#8594;</span></a>
+        </div>
+        <p class="note" data-i18n="tg.note">Channel membership is required before the bot answers. Join, then press Start.</p>
+      </div>
+      <aside class="panel reveal">
+        <h4 data-i18n="tg.panelTitle">What it answers</h4>
+        <div class="cmdline"><b>/start</b> — <span data-i18n="tg.c1">welcome and the two buttons that matter</span></div>
+        <div class="cmdline"><b>/install</b> — <span data-i18n="tg.c2">the three steps, then a pairing code</span></div>
+        <div class="cmdline"><b>/status</b> — <span data-i18n="tg.c3">site, WhatsApp bot, sessions</span></div>
+        <div class="cmdline"><b>/commands</b> — <span data-i18n="tg.c4">the command sections</span></div>
+        <div class="cmdline"><b>/help</b> — <span data-i18n="tg.c5">everything in one message</span></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand" id="footName">{{BOT_NAME}}</div>
+        <p class="foot-note" data-i18n="foot.note">A WhatsApp bot built for groups and channels. Installed on your number, kept on your server.</p>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="foot.channels">Channels</h5>
+        <a href="https://whatsapp.com/channel/0029VbE4YdH60eBYHzzl4h2C" target="_blank" rel="noopener">WhatsApp — main</a>
+        <a href="https://whatsapp.com/channel/0029VbEBX75LSmbRtZ6jbo1U" target="_blank" rel="noopener">WhatsApp — second</a>
+        <a href="https://t.me/Johhan_Nv" target="_blank" rel="noopener">Telegram — Johhan</a>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="foot.install">Install</h5>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#commands" data-i18n="nav.commands">Commands</a>
+        <a href="#status" data-i18n="nav.status">Status</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="footYear">© {{YEAR}} {{BOT_NAME}}</span>
+      <span data-i18n="foot.made">Made by Johan</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

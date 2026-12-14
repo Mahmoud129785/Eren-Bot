@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EREN بوت — تنصيب</title>
+<meta property="og:title" content="EREN بوت">
+<meta property="og:image" content="/eren-hero.jpg">
+<style>
+:root{--text:#f8fafc;--muted:#cbd5e1;--accent:#38bdf8;--accent2:#0ea5e9;--err:#fb7185;--card:rgba(9,14,26,.72)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;color:var(--text);
+ font-family:system-ui,"Segoe UI",Tahoma,sans-serif;
+ background:#05080f url("/eren-hero.jpg") center/cover no-repeat fixed}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(3,7,18,.55),rgba(3,7,18,.88) 60%,#030712);z-index:-1}
+.card{width:100%;max-width:430px;background:var(--card);border:1px solid rgba(148,163,184,.22);border-radius:24px;
+ padding:26px 22px 22px;text-align:center;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.wing{font-size:1.6rem;line-height:1}
+h1{margin:8px 0 4px;font-size:1.6rem;letter-spacing:.5px}
+h1 span{background:linear-gradient(90deg,#7dd3fc,#e0f2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{margin:0 0 20px;color:var(--muted);font-size:.95rem}
+.shot{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(56,189,248,.55);box-shadow:0 0 0 6px rgba(56,189,248,.10);margin-bottom:6px}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(148,163,184,.35);background:rgba(2,6,23,.75);
+ color:var(--text);font-size:1.08rem;text-align:center;direction:ltr;letter-spacing:1px}
+input:focus{outline:none;border-color:var(--accent)}
+button{width:100%;margin-top:12px;padding:15px;border:0;border-radius:14px;font-size:1.03rem;font-weight:800;cursor:pointer;
+ background:linear-gradient(90deg,var(--accent2),var(--accent));color:#04121f}
+button:disabled{opacity:.65;cursor:wait}
+.code{font-size:2.1rem;letter-spacing:5px;font-weight:800;margin:16px 0 6px;direction:ltr;color:var(--accent)}
+.steps{text-align:right;color:var(--muted);font-size:.9rem;line-height:1.95;margin-top:14px;
+ background:rgba(2,6,23,.5);border-radius:14px;padding:12px 14px;border:1px solid rgba(148,163,184,.16)}
+.err{color:var(--err);margin-top:12px;min-height:1.2em;font-size:.92rem}
+.ok{color:var(--accent);font-weight:800;margin-top:12px}
+.hidden{display:none}
+.secondary{background:rgba(148,163,184,.22);color:var(--text)}
+.foot{margin-top:16px;color:var(--muted);font-size:.82rem;letter-spacing:.6px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="wing">🪽</div>
+  <img class="shot" src="/eren-main.jpg" alt="EREN">
+  <h1>EREN <span>بوت</span></h1>
+  <p class="sub">MADE BY Johan — اكتب رقمك بالصيغة الدولية بدون +</p>
+
+  <div id="form">
+    <input id="num" type="tel" inputmode="numeric" placeholder="201064519768" autocomplete="tel">
+    <button id="go">احصل على كود الربط</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="code" id="code"></div>
+    <button class="secondary" id="copy">نسخ الكود</button>
+    <div class="steps">
+      1) افتح واتساب ← الأجهزة المرتبطة<br>
+      2) اضغط «ربط جهاز»<br>
+      3) اختر «الربط برقم الهاتف بدلاً من ذلك»<br>
+      4) اكتب الكود أعلاه (صالح لدقائق قليلة)
+    </div>
+    <div class="ok" id="wait">⏳ بانتظار الربط...</div>
+  </div>
+
+  <div class="err" id="err"></div>
+  <div class="foot">๋𝆺🪽𝆺 ๋ &nbsp;EREN BOT&nbsp; ๋𝆺🪽𝆺 ๋</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let poll=null,current='',token='';
+const fail=m=>{
+  $('err').textContent=m||'خطأ في الاتصال';
+  if(poll){clearInterval(poll);poll=null}
+  $('form').classList.remove('hidden');$('result').classList.add('hidden');
+  $('go').disabled=false;$('go').textContent='احصل على كود الربط';
+};
+$('go').onclick=async()=>{
+  const number=$('num').value.replace(/\D/g,'');
+  $('err').textContent='';
+  if(number.length<8){$('err').textContent='اكتب الرقم بشكل صحيح';return}
+  if(current!==number) token='';
+  current=number;
+  $('go').disabled=true;$('go').textContent='جاري توليد الكود...';
+  $('form').classList.add('hidden');$('result').classList.remove('hidden');
+  $('code').textContent='…';$('wait').textContent='⏳ بانتظار الكود من واتساب...';
+  try{
+    const payload={number}; if(token) payload.token=token;
+    const r=await fetch('/api/pair',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(!d.ok) throw new Error(d.error||'خطأ');
+    if(d.connected){$('code').textContent='✅';$('wait').textContent='هذا الرقم مربوط من قبل';$('go').disabled=false;$('go').textContent='احصل على كود الربط';return}
+    if(!d.token){fail('فيه طلب جاري للرقم ده — استنى دقيقتين وجرب تاني');return}
+    token=d.token;
+    startPoll();
+  }catch(e){fail(e.message)}
+};
+function startPoll(){
+  if(poll)clearInterval(poll);
+  poll=setInterval(async()=>{
+    try{
+      const r=await fetch('/api/status/'+current,{cache:'no-store',headers:{'x-pair-token':token}});
+      const s=await r.json();
+      if(r.status===403){clearInterval(poll);poll=null;fail('انتهت صلاحية الطلب — اطلب كود جديد');return}
+      if(s.connected){clearInterval(poll);poll=null;$('code').textContent='✅';$('wait').textContent='✅ تم ربط البوت بنجاح!';return}
+      if(s.code){$('code').textContent=s.code;$('wait').textContent='⏳ بانتظار الربط...'}
+      if(s.error){clearInterval(poll);poll=null;fail(s.error)}
+    }catch(e){}
+  },3000);
+}
+$('copy').onclick=()=>{navigator.clipboard?.writeText(($('code').textContent||'').replace(/-/g,''));$('copy').textContent='تم النسخ ✓'};
+</script>
+</body>
+</html>
